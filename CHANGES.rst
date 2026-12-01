@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.0.1 (unreleased)
+2.1.0 (2026-12-01)
 ------------------
 
 - WEB-4543 : Add an optional ``smartweb_site_url`` field on entities: the URL of the public
