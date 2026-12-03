@@ -5,7 +5,10 @@ Changelog
 2.1.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- WEB-4539 : ODWB (security) : ``@odwb`` and ``@odwb_entities`` now require
+  ``cmf.ManagePortal`` (was ``zope2.View``): an anonymous GET no longer pushes
+  the whole site to ODWB.
+  [boulch]
 
 
 2.1.0 (2026-12-01)
