@@ -74,6 +74,7 @@ setup(
             "plone.app.robotframework[debug]",
             "mock",
             "freezegun",
+            "plone.restapi[test]",
         ],
     },
     entry_points="""""",
