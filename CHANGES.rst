@@ -5,7 +5,9 @@ Changelog
 2.1.2 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- SUP-58106 : @search-filters now returns local categories in the
+  requested language (translated_in_<lang>)
+  [boulch]
 
 
 2.1.1 (2026-12-07)

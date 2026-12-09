@@ -5,6 +5,7 @@ from datetime import timedelta
 from datetime import timezone
 from freezegun import freeze_time
 from imio.events.core.rest.endpoint import EventsEndpointHandler
+from imio.events.core.rest.endpoint import SearchFiltersGet
 from imio.events.core.testing import IMIO_EVENTS_CORE_INTEGRATION_TESTING
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
@@ -965,3 +966,41 @@ class RestFunctionalTest(unittest.TestCase):
             endpoint.search({"b_size": "abc", "b_start": 0})
         with self.assertRaises(BadRequest):
             endpoint.search({"b_size": 10, "b_start": "abc"})
+
+    def test_search_filters_local_category_in_requested_language(self):
+        """Smartweb sites send translated_in_<lang> to @search-filters: the
+        local category filter must be titled in that language (SUP-58106)."""
+        self.entity.local_categories = [
+            {"fr": "Balade", "nl": "Wandeling", "de": "Wanderung", "en": "Walk"},
+        ]
+        event = api.content.create(
+            container=self.agenda,
+            type="imio.events.Event",
+            id="event",
+            title="Event",
+            title_de="Veranstaltung",
+            local_category="Balade",
+        )
+        event.start = datetime(2026, 7, 1)
+        event.end = datetime(2026, 7, 1, 23, 59)
+        event.reindexObject()
+        api.content.transition(event, "publish")
+
+        self.request.form.update(
+            {
+                "selected_agendas": self.agenda.UID(),
+                "translated_in_de": "1",
+                "metadata_fields": ["UID", "local_category"],
+            }
+        )
+        service = SearchFiltersGet()
+        service.context = self.agenda
+        service.request = self.request
+        try:
+            response = service.reply()
+        finally:
+            clear_search_cache({})
+
+        self.assertEqual(
+            response["local_category"], [{"token": "Balade", "title": "Wanderung"}]
+        )

@@ -64,11 +64,15 @@ class SearchFiltersGet(Service):
         query = unflatten_dotted_dict(query)
         results = EventsEndpointHandler(self.context, self.request).search(query)
         UIDs = [item["UID"] for item in results["items"]]
-        query = {
+        filters_query = {
             "UID": UIDs,
             "metadata_fields": ["category", "local_category", "topics"],
         }
-        return SearchFiltersHandler(self.context, self.request).search(query)
+        # SearchFiltersHandler reads the language from translated_in_<lang>
+        filters_query.update(
+            {k: v for k, v in query.items() if k.startswith("translated_in_")}
+        )
+        return SearchFiltersHandler(self.context, self.request).search(filters_query)
 
 
 class EventsEndpointGet(Service):
