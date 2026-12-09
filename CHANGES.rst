@@ -2,7 +2,7 @@ Changelog
 =========
 
 
-2.1.2 (unreleased)
+2.1.2 (2026-12-09)
 ------------------
 
 - SUP-58106 : @search-filters now returns local categories in the
