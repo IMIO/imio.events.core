@@ -14,7 +14,7 @@ long_description = "\n\n".join(
 
 setup(
     name="imio.events.core",
-    version="2.1.2",
+    version="2.1.3.dev0",
     description="Core product for iMio events website",
     long_description=long_description,
     # Get more from https://pypi.org/classifiers/
